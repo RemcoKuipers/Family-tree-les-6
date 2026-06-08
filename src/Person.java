@@ -108,5 +108,44 @@ public class Person {
     public void setSiblings(List<Person> siblings) {
         this.siblings = siblings;
     }
+
+    public void addParents(Person mother, Person father) {
+        this.mother = mother;
+        this.father = father;
+    }
+
+    public void addChild(Person child) {
+        this.children.add(child);
+        if ("male".equals(this.sex)) {
+            child.setFather(this);
+        } else {
+            child.setMother(this);
+        }
+    }
+
+    public void addPet(Pet pet) {
+        this.pets.add(pet);
+        pet.setOwner(this);
+    }
+
+    public void addSibling(Person sibling) {
+
+        if (this != sibling && !this.siblings.contains(sibling)) {
+            this.siblings.add(sibling);
+
+            if (!sibling.siblings.contains(this)) {
+                sibling.getSiblings().add(this);
+            }
+        }
+    }
+
+    public List<Person> getGrandChildren(){
+        List<Person> grandChildren = new ArrayList<>();
+
+        for (Person child : this.children) {
+            grandChildren.addAll(child.getChildren());
+        }
+        return grandChildren;
+    }
 }
 
