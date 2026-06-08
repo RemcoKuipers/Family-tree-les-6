@@ -147,5 +147,36 @@ public class Person {
         }
         return grandChildren;
     }
+
+    public List<Pet> getGrandChildrenPets(){
+        List<Pet> grandChildrenPets = new ArrayList<>();
+        for (Person grandChild : getGrandChildren()){
+            grandChildrenPets.addAll(grandChild.getPets());
+        }
+        return grandChildrenPets;
+    }
+
+    public List<Person> getNiecesAndNephews(){
+        List<Person> niecesAndNephews = new ArrayList<>();
+        if (father != null){
+            for (Person sibling : father.getSiblings()) {
+                for (Person child : sibling.getChildren()){
+                    if (!niecesAndNephews.contains(child)) {
+                        niecesAndNephews.add(child);
+                    }
+                }
+            }
+        }
+        if (mother != null){
+            for (Person sibling : mother.getSiblings()) {
+                for (Person child : sibling.getChildren()) {
+                    if (!niecesAndNephews.contains(child)) {
+                        niecesAndNephews.add(child);
+                    }
+                }
+            }
+        }
+        return niecesAndNephews;
+    }
 }
 
