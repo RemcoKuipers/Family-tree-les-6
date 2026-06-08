@@ -12,6 +12,7 @@ public class Person {
     private List<Person> siblings;
     private List<Person> children;
     private List<Pet> pets;
+    private Person partner;
 
     public Person(String name, String lastName, int age, String sex) {
         this(name, null, lastName, age, sex);
@@ -27,6 +28,14 @@ public class Person {
         this.siblings = new ArrayList<>();
         this.children = new ArrayList<>();
         this.pets = new ArrayList<>();
+    }
+
+    public Person getPartner() {
+        return partner;
+    }
+
+    public void setPartner(Person partner) {
+        this.partner = partner;
     }
 
     public int getAge() {
@@ -177,6 +186,28 @@ public class Person {
             }
         }
         return niecesAndNephews;
+    }
+
+    public void addPartner(Person partner) {
+
+        if (this != partner &&
+                this.partner == null &&
+                partner.getPartner() == null) {
+
+            this.partner = partner;
+            partner.partner = this;
+        }
+    }
+
+    public void removePartner() {
+
+        if (this.partner != null) {
+
+            Person exPartner = this.partner;
+
+            this.partner = null;
+            exPartner.partner = null;
+        }
     }
 }
 

@@ -177,6 +177,80 @@ public class PersonTest {
 
         assertEquals(siblings, remco.getSiblings());
     }
+
+    @Test
+    void testGetGrandChildrenPets() {
+
+        remco.addChild(railey);
+        railey.addChild(sem);
+
+        Pet gecko = new Pet("Spike", 2, "Gecko");
+        sem.addPet(gecko);
+
+        List<Pet> grandChildrenPets = remco.getGrandChildrenPets();
+
+        assertTrue(grandChildrenPets.contains(gecko));
+        assertEquals(1, grandChildrenPets.size());
+    }
+
+    @Test
+    void testGetNiecesAndNephews() {
+
+        remco.addSibling(xander);
+
+        railey.setFather(remco);
+
+        xander.addChild(sem);
+        xander.addChild(hayden);
+
+        List<Person> niecesAndNephews = railey.getNiecesAndNephews();
+
+        assertTrue(niecesAndNephews.contains(sem));
+        assertTrue(niecesAndNephews.contains(hayden));
+        assertEquals(2, niecesAndNephews.size());
+    }
+
+    @Test
+    void testAddPartner() {
+
+        remco.addPartner(mother);
+
+        assertEquals(mother, remco.getPartner());
+        assertEquals(remco, mother.getPartner());
+    }
+
+    @Test
+    void testRemovePartner() {
+
+        remco.addPartner(mother);
+
+        remco.removePartner();
+
+        assertNull(remco.getPartner());
+        assertNull(mother.getPartner());
+    }
+
+    @Test
+    void testAddPartnerToYourself() {
+
+        remco.addPartner(remco);
+
+        assertNull(remco.getPartner());
+    }
+
+    @Test
+    void testAddSecondPartner() {
+
+        Person anne = new Person("Anne", "Jansen", 40, "female");
+
+        remco.addPartner(mother);
+        anne.addPartner(remco);
+
+        assertEquals(mother, remco.getPartner());
+        assertEquals(remco, mother.getPartner());
+
+        assertNull(anne.getPartner());
+    }
 }
 
 
